@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Pulse — Dashboard</title>
+  <link rel="stylesheet" href="/css/dashboard.css" />
+</head>
+<body>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="sidebar-brand">
+        <div class="brand-mark">CP</div>
+        <div>
+          <div class="brand-name">Campus Pulse</div>
+          <div class="brand-sub">Operations Hub</div>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <div class="nav-label">Menu</div>
+
+        <button type="button" class="nav-item active" data-section="overview">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          <span>Overview</span>
+        </button>
+
+        <button type="button" class="nav-item" data-section="lost-items">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <span>Lost Items</span>
+          <span class="nav-count" id="navLostCount">0</span>
+        </button>
+
+        <button type="button" class="nav-item" data-section="canteens">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+            <path d="M7 2v20"></path>
+            <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+          </svg>
+          <span>Canteens</span>
+          <span class="nav-count" id="navCanteenCount">0</span>
+        </button>
+
+        <button type="button" class="nav-item" data-section="wifi-spots">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+            <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+            <line x1="12" y1="20" x2="12.01" y2="20"></line>
+          </svg>
+          <span>WiFi Spots</span>
+          <span class="nav-count" id="navWifiCount">0</span>
+        </button>
+
+        <button type="button" class="nav-item" data-section="cash-exchange">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 2l4 4-4 4"></path>
+            <path d="M3 11v-1a4 4 0 0 1 4-4h14"></path>
+            <path d="M7 22l-4-4 4-4"></path>
+            <path d="M21 13v1a4 4 0 0 1-4 4H3"></path>
+          </svg>
+          <span>UPI &harr; Cash</span>
+          <span class="nav-count" id="navCashCount">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div class="avatar" id="userAvatar">U</div>
+          <div class="user-meta">
+            <div class="user-email" id="sidebarEmail">—</div>
+            <span class="role-badge" id="sidebarRole">USER</span>
+          </div>
+        </div>
+        <button type="button" class="btn-logout" id="logoutBtn">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          <span>Log Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-btn" id="menuBtn" aria-label="Toggle navigation menu">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Overview</h1>
+            <p class="page-subtitle" id="pageSubtitle">Welcome back to Campus Pulse</p>
+          </div>
+        </div>
+
+        <span class="preview-pill" title="Canteens and WiFi Spots currently use preview data; Lost Items and UPI-Cash are live.">
+          Partial preview
+        </span>
+      </header>
+
+      <main class="content">
+        <!-- Overview Section -->
+        <section class="section active" id="section-overview" aria-label="Overview">
+          <div class="stats-grid">
+            <button type="button" class="stat-card" data-goto="lost-items">
+              <div class="stat-top">
+                <span class="stat-label">Open Lost &amp; Found</span>
+                <span class="stat-icon amber">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.3-4.3"></path>
+                  </svg>
+                </span>
+              </div>
+              <div class="stat-value" id="statLostCount">0</div>
+              <div class="stat-foot">View &amp; report items →</div>
+            </button>
+
+            <button type="button" class="stat-card" data-goto="canteens">
+              <div class="stat-top">
+                <span class="stat-label">Campus Canteens</span>
+                <span class="stat-icon green">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+                    <path d="M7 2v20"></path>
+                    <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+                  </svg>
+                </span>
+              </div>
+              <div class="stat-value" id="statCanteenCount">0</div>
+              <div class="stat-foot">Check live crowd levels →</div>
+            </button>
+
+            <button type="button" class="stat-card" data-goto="wifi-spots">
+              <div class="stat-top">
+                <span class="stat-label">WiFi Spots</span>
+                <span class="stat-icon blue">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                    <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+                    <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                    <line x1="12" y1="20" x2="12.01" y2="20"></line>
+                  </svg>
+                </span>
+              </div>
+              <div class="stat-value" id="statWifiCount">0</div>
+              <div class="stat-foot">Compare signal ratings →</div>
+            </button>
+
+            <button type="button" class="stat-card" data-goto="cash-exchange">
+              <div class="stat-top">
+                <span class="stat-label">Open UPI &harr; Cash</span>
+                <span class="stat-icon purple">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M17 2l4 4-4 4"></path>
+                    <path d="M3 11v-1a4 4 0 0 1 4-4h14"></path>
+                    <path d="M7 22l-4-4 4-4"></path>
+                    <path d="M21 13v1a4 4 0 0 1-4 4H3"></path>
+                  </svg>
+                </span>
+              </div>
+              <div class="stat-value" id="statCashCount">0</div>
+              <div class="stat-foot">Post or fulfill requests →</div>
+            </button>
+          </div>
+
+          <div class="info-banner">
+            <strong>Note:</strong> <strong>Lost Items</strong> (<code>/api/lost-found</code>) and <strong>UPI &harr; Cash</strong> (<code>/api/cash-requests</code>) are connected live to PostgreSQL. Canteens and WiFi Spots currently display preview data.
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <div>
+                <h2>Account &amp; Live API Check</h2>
+                <p>Verify your JWT access token against the protected backend endpoints.</p>
+              </div>
+              <button type="button" class="btn-secondary" id="copyTokenBtn">Copy Token</button>
+            </div>
+
+            <div class="token-row">
+              <div class="meta-pair">
+                <span class="meta-label">Email</span>
+                <span class="meta-value" id="overviewEmail">—</span>
+              </div>
+              <div class="meta-pair">
+                <span class="meta-label">Role</span>
+                <span class="role-badge" id="overviewRole">USER</span>
+              </div>
+            </div>
+
+            <div class="token-box" id="overviewToken"></div>
+
+            <div class="api-actions">
+              <button type="button" class="btn-secondary" id="testMeBtn">Test GET /test/me</button>
+              <button type="button" class="btn-secondary" id="testAdminBtn">Test GET /test/admin</button>
+              <a class="btn-secondary" href="/swagger-ui/index.html" target="_blank" rel="noopener">Open Swagger UI</a>
+            </div>
+
+            <div class="api-result" id="apiResult"></div>
+          </div>
+        </section>
+
+        <!-- Lost Items Section -->
+        <section class="section" id="section-lost-items" aria-label="Lost Items">
+          <div class="inline-alert" id="lostAlert" role="alert" aria-live="polite"></div>
+
+          <div class="toolbar">
+            <input type="search" class="search-input" id="lostSearch" placeholder="Search lost or found items..." />
+            <select class="select-input" id="lostTypeFilter" aria-label="Filter by item type">
+              <option value="ALL">All Types</option>
+              <option value="LOST">Lost</option>
+              <option value="FOUND">Found</option>
+            </select>
+            <select class="select-input" id="lostStatusFilter" aria-label="Filter by status">
+              <option value="ALL">All Statuses</option>
+              <option value="OPEN">Open</option>
+              <option value="CLAIMED">Claimed</option>
+              <option value="RETURNED">Returned</option>
+              <option value="CLOSED">Closed</option>
+            </select>
+            <select class="select-input" id="lostScopeFilter" aria-label="Filter by ownership">
+              <option value="ALL">All Reports</option>
+              <option value="MINE">Reported by Me</option>
+              <option value="CLAIMED">Claimed by Me</option>
+            </select>
+            <button type="button" class="btn-primary" id="openReportModalBtn">+ Report Item</button>
+          </div>
+
+          <div class="cards-grid" id="lostItemsGrid"></div>
+          <div class="empty-state" id="lostItemsEmpty">No matching lost or found items.</div>
+        </section>
+
+        <!-- Canteens Section -->
+        <section class="section" id="section-canteens" aria-label="Canteens">
+          <div class="toolbar">
+            <input type="search" class="search-input" id="canteenSearch" placeholder="Search canteens or buildings..." />
+            <select class="select-input" id="canteenCrowdFilter" aria-label="Filter by crowd level">
+              <option value="ALL">All Crowd Levels</option>
+              <option value="LOW">Low Crowd</option>
+              <option value="MODERATE">Moderate</option>
+              <option value="BUSY">Busy</option>
+            </select>
+          </div>
+
+          <div class="cards-grid" id="canteensGrid"></div>
+          <div class="empty-state" id="canteensEmpty">No matching canteens found.</div>
+        </section>
+
+        <!-- WiFi Spots Section -->
+        <section class="section" id="section-wifi-spots" aria-label="WiFi Spots">
+          <div class="toolbar">
+            <input type="search" class="search-input" id="wifiSearch" placeholder="Search WiFi spots, buildings, or SSID..." />
+            <select class="select-input" id="wifiRatingFilter" aria-label="Filter by minimum rating">
+              <option value="0">All Ratings</option>
+              <option value="4">4+ Stars</option>
+              <option value="3">3+ Stars</option>
+            </select>
+          </div>
+
+          <div class="cards-grid" id="wifiGrid"></div>
+          <div class="empty-state" id="wifiEmpty">No matching WiFi spots found.</div>
+        </section>
+
+        <!-- UPI <-> Cash Exchange Section -->
+        <section class="section" id="section-cash-exchange" aria-label="UPI to Cash Exchange">
+          <div class="inline-alert" id="cashAlert" role="alert" aria-live="polite"></div>
+
+          <div class="info-banner cash-note" id="cashLimitBanner">
+            <strong>Tip:</strong> Requests are capped at <strong id="cashMaxAmountLabel">&#8377;500</strong> (from <code>app_settings.cash_request_max_amount</code>) and expire after 24 hours.
+          </div>
+
+          <div class="toolbar">
+            <input type="search" class="search-input" id="cashSearch" placeholder="Search purpose, meetup spot, or requester..." />
+            <select class="select-input" id="cashDirectionFilter" aria-label="Filter by exchange direction">
+              <option value="ALL">All Directions</option>
+              <option value="UPI_TO_CASH">UPI &rarr; Cash</option>
+              <option value="CASH_TO_UPI">Cash &rarr; UPI</option>
+            </select>
+            <select class="select-input" id="cashStatusFilter" aria-label="Filter by request status">
+              <option value="ALL">All Statuses</option>
+              <option value="OPEN">Open</option>
+              <option value="ACCEPTED">Accepted</option>
+              <option value="COMPLETED">Completed</option>
+              <option value="CANCELLED">Cancelled</option>
+            </select>
+            <select class="select-input" id="cashScopeFilter" aria-label="Filter by ownership">
+              <option value="ALL">All Requests</option>
+              <option value="MINE">Posted by Me</option>
+              <option value="ACCEPTED">Accepted by Me</option>
+            </select>
+            <button type="button" class="btn-primary" id="openCashModalBtn">+ Post Request</button>
+          </div>
+
+          <div class="cards-grid" id="cashGrid"></div>
+          <div class="empty-state" id="cashEmpty">No matching UPI &harr; Cash requests found.</div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Report Lost / Found Item Modal -->
+  <div class="modal-backdrop" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="reportModalTitle">Report Lost or Found Item</h2>
+        <button type="button" class="icon-close" id="closeReportModalBtn" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="reportForm">
+        <div class="field">
+          <label for="itemType">Type</label>
+          <select id="itemType" required>
+            <option value="LOST">LOST</option>
+            <option value="FOUND">FOUND</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="itemTitle">Item Title</label>
+          <input id="itemTitle" type="text" maxlength="120" placeholder="e.g. Black Sony headphones" required />
+        </div>
+        <div class="field">
+          <label for="itemLocation">Campus Location</label>
+          <input id="itemLocation" type="text" maxlength="80" placeholder="e.g. Central Library, 2nd Floor" required />
+        </div>
+        <div class="field">
+          <label for="itemDescription">Description</label>
+          <textarea id="itemDescription" rows="3" maxlength="300" placeholder="Any distinguishing marks or where to reach you"></textarea>
+        </div>
+        <div class="field">
+          <label for="itemImageUrl">Image URL <span class="optional-tag">(optional)</span></label>
+          <input id="itemImageUrl" type="url" placeholder="https://... or /images/item.jpg" />
+        </div>
+        <div class="modal-note">Saved to PostgreSQL via <code>POST /api/lost-found</code>.</div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="cancelReportBtn">Cancel</button>
+          <button type="submit" class="btn-primary" id="submitReportBtn">Submit Item</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Lost & Found Status History Modal -->
+  <div class="modal-backdrop" id="historyModal" role="dialog" aria-modal="true" aria-labelledby="historyModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="historyModalTitle">Status History</h2>
+        <button type="button" class="icon-close" id="closeHistoryModalBtn" aria-label="Close modal">&times;</button>
+      </div>
+      <div id="historySubtitle" class="modal-note"></div>
+      <div class="history-list" id="historyList"></div>
+      <div class="modal-actions" style="margin-top: 16px;">
+        <button type="button" class="btn-secondary" id="doneHistoryBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Post UPI <-> Cash Request Modal -->
+  <div class="modal-backdrop" id="cashModal" role="dialog" aria-modal="true" aria-labelledby="cashModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="cashModalTitle">Post UPI &harr; Cash Request</h2>
+        <button type="button" class="icon-close" id="closeCashModalBtn" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="cashForm">
+        <div class="field">
+          <label for="cashDirection">Exchange Type</label>
+          <select id="cashDirection" required>
+            <option value="UPI_TO_CASH">UPI &rarr; Cash (I'll pay via UPI, need cash)</option>
+            <option value="CASH_TO_UPI">Cash &rarr; UPI (I have cash, need UPI)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cashAmount">Amount (&#8377;)</label>
+          <input id="cashAmount" type="number" min="1" max="500" step="0.01" placeholder="e.g. 200 (max 500)" required />
+        </div>
+        <div class="field">
+          <label for="cashMeetup">Meetup Location <span class="optional-tag">(optional)</span></label>
+          <input id="cashMeetup" type="text" maxlength="160" placeholder="e.g. Main Block Canteen" />
+        </div>
+        <div class="field">
+          <label for="cashPurpose">Purpose</label>
+          <textarea id="cashPurpose" rows="3" maxlength="240" placeholder="e.g. Auto fare, can meet in 10 mins" required></textarea>
+        </div>
+        <div class="field">
+          <label for="cashImageUrl">Image URL <span class="optional-tag">(optional)</span></label>
+          <input id="cashImageUrl" type="url" placeholder="https://... or /images/spot.jpg" />
+        </div>
+        <div class="modal-note">Saved to PostgreSQL via <code>POST /api/cash-requests</code>.</div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="cancelCashBtn">Cancel</button>
+          <button type="submit" class="btn-primary" id="submitCashBtn">Post Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
+

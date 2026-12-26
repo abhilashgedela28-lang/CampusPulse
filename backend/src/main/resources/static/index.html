@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Pulse — Sign In &amp; Register</title>
+  <link rel="stylesheet" href="/css/auth.css" />
+</head>
+<body>
+  <main class="card">
+    <div class="brand">
+      <div class="brand-mark">CP</div>
+      <div>
+        <h1>Campus Pulse</h1>
+        <p>Sign in to your account or create a new one</p>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Authentication">
+      <button type="button" class="tab-btn active" id="tabLogin" role="tab" aria-selected="true" aria-controls="panelLogin">
+        Login
+      </button>
+      <button type="button" class="tab-btn" id="tabRegister" role="tab" aria-selected="false" aria-controls="panelRegister">
+        Register
+      </button>
+    </div>
+
+    <div class="alert" id="alertBox" role="alert" aria-live="polite"></div>
+
+    <!-- Login Panel -->
+    <section class="panel active" id="panelLogin" role="tabpanel" aria-labelledby="tabLogin">
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="loginEmail">Email</label>
+          <input id="loginEmail" name="email" type="email" autocomplete="email" placeholder="you@campus.edu" required />
+        </div>
+
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <div class="input-wrap">
+            <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+            <button type="button" class="toggle-pw" data-target="loginPassword" aria-label="Toggle password visibility">Show</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary" id="loginSubmit">Sign In</button>
+      </form>
+
+      <p class="switch-line">
+        Don't have an account?
+        <button type="button" class="link-btn" id="goToRegister">Register</button>
+      </p>
+    </section>
+
+    <!-- Register Panel -->
+    <section class="panel" id="panelRegister" role="tabpanel" aria-labelledby="tabRegister">
+      <form id="registerForm" novalidate>
+        <div class="field">
+          <label for="regName">Full Name</label>
+          <input id="regName" name="fullName" type="text" autocomplete="name" maxlength="120" placeholder="Jane Doe" required />
+        </div>
+
+        <div class="field">
+          <label for="regEmail">Email</label>
+          <input id="regEmail" name="email" type="email" autocomplete="email" maxlength="150" placeholder="you@campus.edu" required />
+        </div>
+
+        <div class="field">
+          <label for="regDept">Department ID</label>
+          <input id="regDept" name="departmentId" type="number" min="1" step="1" placeholder="e.g. 1" required />
+          <div class="hint">Numeric ID of an existing row in the <code>departments</code> table.</div>
+        </div>
+
+        <div class="field">
+          <label for="regPassword">Password</label>
+          <div class="input-wrap">
+            <input id="regPassword" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="At least 8 characters" required />
+            <button type="button" class="toggle-pw" data-target="regPassword" aria-label="Toggle password visibility">Show</button>
+          </div>
+          <div class="hint">8 to 72 characters.</div>
+        </div>
+
+        <button type="submit" class="btn-primary" id="registerSubmit">Create Account</button>
+      </form>
+
+      <p class="switch-line">
+        Already have an account?
+        <button type="button" class="link-btn" id="goToLogin">Sign In</button>
+      </p>
+    </section>
+
+    <div class="footer-links">
+      <a href="/swagger-ui/index.html" target="_blank" rel="noopener">Swagger UI</a>
+      <a href="/actuator/health" target="_blank" rel="noopener">Health Check</a>
+    </div>
+  </main>
+
+  <script src="/js/auth.js"></script>
+</body>
+</html>
